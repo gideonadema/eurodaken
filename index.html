@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eurodaken rekenhulp</title>
+<meta name="claude:search" content="Eurodaken rekenhulp voor dakrenovatie met sneldekkers: vul adres, dakoppervlak, helling, dakramen en hoekkepers in en krijg direct een ruwe prijs voor materiaal, manuren, kraan en rolsteiger. Alle inkoopprijzen zijn aan te passen. Werkt als offertecalculator op de telefoon en vergelijkt de prijs met tarieven van concurrenten.">
+<meta name="theme-color" content="#e8e8e8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700&family=Carlito&display=swap" rel="stylesheet">
+<style>
+/* VOICE: eurodaken, zusje van eurofloors: nuchter, strak, zakelijk
+   IDEA: de eurofloors-site als werkinstrument: lichtgrijs vlak, zwarte lijnen, mono koppen
+   PICTURE: grote prijs in mono, daaronder geel vlak met de dakopbouw
+   COLOUR and TYPE: #E8E8E8, #0B0B0B, geel #FFF96E, blauw #A9CDE2; IBM Plex Mono caps + Manrope
+   LAYOUT: een kolom op telefoon, twee kolommen breed; secties gescheiden door zwarte lijnen */
+:root{color-scheme:light;--bg:#e8e8e8;--ink:#0b0b0b;--mut:#4a4a4a;--line:#0b0b0b;--soft:#c9c9c9;--geel:#fff96e;--blauw:#a9cde2;--pan2:#0b0b0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{padding:16px max(4vw,16px) 8px;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.28em;font:400 34px/1 Carlito,"Open Sans",sans-serif;letter-spacing:-.01em;margin:0}
+.logo svg{height:.62em;width:auto;flex:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--ink);border:1.3px solid var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Manrope,sans-serif;min-height:44px}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:8px max(4vw,12px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+.card{border-top:1.5px solid var(--line);padding:16px 0}
+h2{font:400 24px/1.15 "IBM Plex Mono",monospace;text-transform:uppercase;margin:4px 0 14px}
+h3{font:700 12px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:20px 0 8px;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:4px}
+.f{margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+input,select{width:100%;font:16px Manrope,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--soft);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--ink)}
+.btn{font:500 14px Manrope,sans-serif;text-transform:uppercase;padding:6px 8px 6px 18px;min-height:44px;border-radius:999px;border:1.3px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.btn::after{content:"";width:30px;height:30px;border-radius:50%;flex:none;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M0 6h16M11 1l5 5-5 5' stroke='%23fff' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+.btn.p{background:var(--ink);color:#fff;padding:6px 18px 6px 8px;flex-direction:row-reverse}
+.btn.p::after{background-color:var(--geel);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M0 6h16M11 1l5 5-5 5' stroke='%230b0b0b' stroke-width='1.8' fill='none'/%3E%3C/svg%3E")}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.big{font:400 clamp(40px,11vw,60px)/1 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.sub{color:var(--mut);font-size:13px;font-weight:500;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpis div{border-top:1.3px solid var(--ink);padding-top:6px}
+.kpis b{display:block;font:400 24px "IBM Plex Mono",monospace;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mut)}
+.fig{position:relative;height:210px;margin:8px 0;background:var(--geel)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+th{font:700 12px Manrope;text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
+tr.grp td{font:700 12px Manrope;text-transform:uppercase;color:var(--ink);padding-top:16px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px}
+.set .f{margin:0}
+.set h3{border-top:1.5px solid var(--ink);padding-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.con{border-top:1px solid var(--ink);padding:14px 0}.con h3{margin:0 0 4px;font-size:14px}.con .big2{font:400 28px/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+#vCon .card{background:var(--blauw);border:0;padding:18px 16px}
+#vCon input{background:#ffffffd0}
+.cmp{font-weight:700}.cmp.up,.cmp.dn{color:var(--ink)}
+.saved li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--soft);flex-wrap:wrap}
+.saved ul{list-style:none;padding:0;margin:0}
+.tick{overflow:hidden;white-space:nowrap;font:500 11px Manrope;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:8px;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1 class="logo"><svg viewBox="0 0 5 3" aria-hidden="true"><g fill="#0b0b0b"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="0" width="1" height="2"/><rect x="3" y="1" width="2" height="1"/></g></svg>eurodaken</h1>
+<nav><button id="tCalc" aria-pressed="true">Berekening</button><button id="tSet" aria-pressed="false">Prijzen</button><button id="tCon" aria-pressed="false">Concurrenten</button></nav></header>
+<main>
+<section id="vCalc" class="grid">
+ <div class="card" id="inv">
+  <h2>Pand</h2>
+  <div class="f"><label for="adres">Adres</label><input id="adres" placeholder="Straat 1, Plaats" autocomplete="off"></div>
+  <div class="links"><button class="btn p" id="meet">Meet dak automatisch</button></div>
+  <p class="hint" id="meetInfo" aria-live="polite"></p>
+  <div class="links" id="maplinks"></div>
+  <p class="hint">Meet in Google Maps (satelliet, rechtsklik of lang drukken, "Afstand meten") de lengte en breedte van het dak, inclusief overstek.</p>
+
+  <h3>Dakoppervlak</h3>
+  <div class="row">
+   <div class="f"><label for="lengte">Lengte bovenaanzicht (m)</label><input id="lengte" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="breedte">Breedte bovenaanzicht (m)</label><input id="breedte" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="helling">Helling (graden)</label><input id="helling" type="number" inputmode="decimal" step="1"></div>
+  </div>
+  <div class="f"><label for="m2">Dak m² (hellend) &middot; overschrijf als je het weet</label><input id="m2" type="number" inputmode="decimal" step="1"><p class="hint" id="m2hint"></p></div>
+
+  <h3>Vorm en details</h3>
+  <div class="row">
+   <div class="f"><label for="vorm">Daktype</label><select id="vorm"><option value="zadel">Zadeldak</option><option value="wolf">Wolfseind (1 kant)</option><option value="schild">Schilddak</option></select></div>
+   <div class="f"><label for="nok">Noklengte (m)</label><input id="nok" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="kepers">Hoekkepers (aantal)</label><input id="kepers" type="number" inputmode="numeric" min="0"></div>
+   <div class="f"><label for="kepL">Lengte per hoekkeper (m)</label><input id="kepL" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="kil">Kilgoten (m)</label><input id="kil" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="gevel">Gevelpannen / windveer (m)</label><input id="gevel" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="goot">Gootlengte (m)</label><input id="goot" type="number" inputmode="decimal" step="0.1"></div>
+   <div class="f"><label for="ramen">Dakramen (aantal)</label><input id="ramen" type="number" inputmode="numeric" min="0"></div>
+   <div class="f"><label for="schoor">Schoorstenen / doorvoeren</label><input id="schoor" type="number" inputmode="numeric" min="0"></div>
+   <div class="f"><label for="bouwlagen">Bouwlagen tot goot</label><input id="bouwlagen" type="number" inputmode="numeric" min="1"></div>
+  </div>
+
+  <h3>Opbouw</h3>
+  <div class="row">
+   <div class="f"><label for="pan">Sneldekker</label><select id="pan"><option value="ker">Keramisch</option><option value="bet">Beton</option></select></div>
+   <div class="f"><label for="ploeg">Ploeg (man)</label><input id="ploeg" type="number" inputmode="numeric" min="1"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="beschot"> Nieuw dakbeschot</label>
+  <label class="chk"><input type="checkbox" id="ramenNieuw"> Dakramen vervangen (anders alleen opnieuw inwerken)</label>
+  <label class="chk"><input type="checkbox" id="goten"> Zinken goten vervangen</label>
+
+  <div class="links" style="margin-top:14px"><button class="btn" id="reset">Voorbeeld: Nijverheid 1</button><button class="btn" id="leeg">Leeg formulier</button></div>
+ </div>
+
+ <div id="res">
+  <div class="card">
+   <div class="sub" id="resAdres">Ruwe prijs incl. btw</div>
+   <div class="big" id="tot">&euro; 0</div>
+   <div class="sub" id="band"></div>
+   <div class="kpis">
+    <div><b id="kM2">0</b><span>m² dak</span></div>
+    <div><b id="kPan">0</b><span>pannen</span></div>
+    <div><b id="kDag">0</b><span>werkdagen</span></div>
+   </div>
+   <div class="fig"><svg id="dak" role="img" aria-label="Dakopbouw met kosten per laag"></svg></div>
+   <div class="links"><button class="btn p" id="copy">Kopieer prijsopgave</button><button class="btn" id="save">Bewaar</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h2>Specificatie</h2>
+   <table id="spec"><thead><tr><th>Post</th><th class="n">Aantal</th><th class="n">Bedrag</th></tr></thead><tbody></tbody></table>
+   <p class="hint">Bedragen excl. btw tenzij anders vermeld. Inkoopprijzen van 8 december 2026; pas ze aan onder Prijzen.</p>
+  </div>
+  <div class="card saved" style="margin-top:14px"><h2>Bewaarde berekeningen</h2><ul id="savedList"></ul><p class="hint" id="noSaved">Nog niets bewaard.</p></div>
+ </div>
+</section>
+
+<section id="vSet" hidden>
+ <div class="card">
+  <h2>Inkoopprijzen en normen</h2>
+  <p class="hint" style="margin-bottom:14px">Wordt op deze telefoon onthouden. Leveranciersprijzen excl. btw, peildatum 8 december 2026 (o.a. Beryl House, Goedkope-Dakpannen.nl, Gamma, Hornbach, Sleiderink, Sijperda). Kraan, uurtarief en marge zijn nog schattingen.</p>
+  <div class="set" id="setGrid"></div>
+  <div class="links" style="margin-top:16px"><button class="btn" id="setReset">Standaardprijzen terugzetten</button></div>
+ </div>
+</section>
+</main>
+<section id="vCon" hidden>
+ <div class="card">
+  <h2 style="text-transform:none">concurrenten</h2>
+  <p class="sub" id="conIntro"></p>
+  <div id="conList"></div>
+  <div class="tick">// consistent quality  sterke daken  // consistent quality  sterke daken  // consistent quality</div>
+  <p class="hint">Concurrenten geven hun prijs niet via een koppeling vrij. Daarom rekent de app met hun eigen gepubliceerde tarieven (incl. btw) op hetzelfde dakoppervlak. Peildatum 8 december 2026; tarieven zijn hier aan te passen.</p>
+ </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P0=[
+ ['Materiaal'],
+ ['panKer','Sneldekker keramisch (€/st)',1.40],['panBet','Sneldekker beton (€/st)',1.03],['panM2','Pannen per m²',10.5],
+ ['vorst','Nokvorst (€/st)',5.95],['vorstM','Vorsten per m',2.5],['gevelP','Gevelpan (€/st)',7.97],['gevelM','Gevelpannen per m',3],
+ ['ondervorst','Ondervorst/nokrol (€/m)',9],['beschot','Dakbeschot OSB3 18 mm (€/m²)',7.22],['folie','Dampopen folie (€/m²)',1.54],
+ ['tengel','Tengel (€/m)',0.54],['lat','Panlat (€/m)',0.49],['tengelM2','Tengel m per m²',1.8],['latM2','Panlat m per m²',3.1],
+ ['bevestM2','Schroeven/nagels/haken (€/m²)',2.5],['vogel','Vogelschroot + ventilatie (€/m goot)',6],['kilM','Kilgoot lood/zink (€/m)',45],
+ ['lood','Lood + aansluiting per raam/schoorsteen (€)',85],['raam','Nieuw dakraam incl. gootstuk (€/st)',520],['gootM','Zinken goot (€/m)',55],
+ ['afvalM2','Afval oude dak (kg/m²)',55],['stort','Stort/afvoer (€/ton)',120],['snij','Snijverlies (%)',8],['vrachtKer','Vracht pannen keramisch (€)',145],['vrachtBet','Vracht pannen beton (€)',180],
+ ['Arbeid'],
+ ['uurloon','Uurtarief (€/uur)',48],['uSloop','Slopen (uur/m²)',0.22],['uBeschot','Dakbeschot leggen (uur/m²)',0.25],['uFolie','Folie + tengels + latten (uur/m²)',0.28],['uPan','Pannen leggen (uur/m²)',0.30],
+ ['uKeper','Per hoekkeper/kil extra (uur)',6],['uRaam','Per dakraam (uur)',4],['uSchoor','Per schoorsteen (uur)',4],['uNok','Nok + gevel afwerken (uur/m)',0.5],['uDag','Werkuren per dag',8],
+ ['Materieel'],
+ ['kraanDag','Kraan met bak (€/dag)',475],['kraanWeek','Kraan met bak (€/week)',1950],['kraanVast','Kraan aan- en afvoer (€)',250],
+ ['steigerWeek','Rolsteiger 3 lagen (€/week)',144],['steigerTr','Rolsteiger transport (€/rit)',44.5],['steigerSt','Aantal rolsteigers',1],
+ ['Opslag'],
+ ['onvz','Onvoorzien (%)',7],['marge','Winstmarge (%)',15],['btw','Btw (%)',21],['band','Bandbreedte (± %)',12]
+];
+const DEF={};P0.forEach(p=>{if(p.length>1)DEF[p[0]]=p[2]});
+const EX={adres:'De Nijverheid 1, 9207 DG Drachten',lengte:11.5,breedte:9.2,helling:45,m2:145,vorm:'wolf',nok:8.5,kepers:2,kepL:5.5,kil:0,gevel:9,goot:23,ramen:7,schoor:1,bouwlagen:2,pan:'ker',ploeg:3,beschot:true,ramenNieuw:false,goten:false};
+const EMPTY={adres:'',lengte:'',breedte:'',helling:40,m2:'',vorm:'zadel',nok:'',kepers:0,kepL:'',kil:0,gevel:'',goot:'',ramen:0,schoor:0,bouwlagen:2,pan:'ker',ploeg:3,beschot:true,ramenNieuw:false,goten:false};
+const $=id=>document.getElementById(id);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let P=Object.assign({},DEF,ls.get('dak.prijzen2',{}));
+const IDS=Object.keys(EX);
+const eur=n=>'€ '+Math.round(n).toLocaleString('nl-NL');
+const eur2=n=>'€ '+n.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let m2Manual=false;
+
+function setForm(o){IDS.forEach(k=>{const e=$(k);if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]??''});m2Manual=o.m2!==''&&o.m2!=null;calc()}
+function getForm(){const o={};IDS.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});return o}
+
+function mapLinks(){
+ const a=$('adres').value.trim(),q=encodeURIComponent(a);
+ $('maplinks').innerHTML=a?[
+  ['Satelliet',`https://www.google.com/maps/search/?api=1&query=${q}&basemap=satellite`],
+  ['Street View',`https://www.google.com/maps/search/?api=1&query=${q}&layer=c`],
+  ['Google Earth 3D',`https://earth.google.com/web/search/${q}`],
+  ['3D BAG (dakvlakken)',`https://3dbag.nl/nl/viewer`]
+ ].map(([t,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join(''):'';
+}
+
+const getJSON=url=>window.Native?new Promise((ok,no)=>{const id='c'+Math.random().toString(36).slice(2);window[id]=st=>{delete window[id];const txt=window.Native.take(id);try{st===200?ok(JSON.parse(txt)):no(new Error('HTTP '+st))}catch(e){no(e)}};window.Native.get(id,url)}):fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+async function meet(){
+ const a=$('adres').value.trim(),info=$('meetInfo');
+ if(!a){info.textContent='Typ eerst een adres.';return}
+ info.textContent='Adres opzoeken…';
+ try{
+  const doc=(await getJSON('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?fq=type:adres&rows=1&q='+encodeURIComponent(a))).response.docs[0];
+  if(!doc){info.textContent='Adres niet gevonden. Controleer straat, huisnummer en plaats.';return}
+  const [x,y]=doc.centroide_rd.match(/[\d.]+/g).map(Number);
+  $('adres').value=doc.weergavenaam;
+  info.textContent='Pand opmeten in 3D BAG…';
+  const j=await getJSON(`https://api.3dbag.nl/collections/pand/items?bbox=${x-0.5},${y-0.5},${x+0.5},${y+0.5}`);const fs=j.features||(j.CityObjects?[j]:[]);
+  const ft=fs[0];if(!ft){info.textContent='Geen 3D-gegevens gevonden voor dit pand. Vul de maten zelf in.';return}
+  const at=(ft.CityObjects[ft.id]||Object.values(ft.CityObjects)[0]).attributes||{};
+  const schuin=+at.b3_opp_dak_schuin||0,plat=+at.b3_opp_dak_plat||0,grond=+at.b3_opp_grond||0,mv=+at.b3_h_maaiveld||0;
+  const goot=at.b3_h_min!=null?at.b3_h_min-mv:null,nok=at.b3_h_max!=null?at.b3_h_max-mv:null;
+  if(schuin){$('m2').value=Math.round(schuin);m2Manual=true}
+  const projSchuin=Math.max(grond-plat,0);
+  if(schuin&&projSchuin&&projSchuin<schuin)$('helling').value=Math.round(Math.acos(projSchuin/schuin)*180/Math.PI);
+  const lagen=at.b3_bouwlagen||(goot?Math.max(1,Math.round(goot/2.8)):null);if(lagen)$('bouwlagen').value=lagen;
+  $('lengte').value='';$('breedte').value='';
+  info.textContent=`Gevonden (${ft.id.replace('NL.IMBAG.Pand.','pand ')}): hellend dak ${Math.round(schuin)} m², plat dak ${Math.round(plat)} m², grondvlak ${Math.round(grond)} m²`+(goot!=null?`, goot ca. ${goot.toFixed(1)} m, nok ca. ${nok.toFixed(1)} m hoog`:'')+`, bouwjaar ${at.oorspronkelijkbouwjaar||'?'}. Controleer via satelliet; dakramen, nok en hoekkepers vul je zelf in.`;
+  calc();
+ }catch(e){info.textContent=window.Native?'Opmeten mislukt ('+e.message+'). Controleer je internetverbinding of meet via de kaartknoppen.':'Automatisch opmeten werkt alleen in de Android-app; deze webversie mag geen gegevens van internet ophalen. Meet via de kaartknoppen.'}
+}
+function calc(){
+ const f=getForm();ls.set('dak.form',f);mapLinks();
+ const L=num(f.lengte),B=num(f.breedte),hel=num(f.helling);
+ const auto=L&&B&&hel>0&&hel<80?L*B/Math.cos(hel*Math.PI/180):0;
+ $('m2hint').textContent=auto?`Uit bovenaanzicht: ${Math.round(L*B)} m² plat ÷ cos ${hel}° = ${Math.round(auto)} m² dak`+(m2Manual?' (je hebt het handmatig overschreven)':''):'Vul lengte, breedte en helling in, of typ de m² direct.';
+ if(!m2Manual&&auto){$('m2').value=Math.round(auto);f.m2=Math.round(auto)}
+ const A=num(f.m2);
+ const snij=1+P.snij/100;
+ const kepTot=num(f.kepers)*num(f.kepL);
+ const nok=num(f.nok),gevel=num(f.gevel),goot=num(f.goot),kil=num(f.kil);
+ const ramen=num(f.ramen),schoor=num(f.schoor),lagen=Math.max(1,num(f.bouwlagen)),ploeg=Math.max(1,num(f.ploeg));
+ const panPrijs=f.pan==='ker'?P.panKer:P.panBet;
+ const nPan=Math.ceil(A*P.panM2*(1+P.snij/200)+kepTot*1.5+kil*1.5);
+ const nVorst=Math.ceil((nok+kepTot)*P.vorstM);
+ const nGevel=Math.ceil(gevel*P.gevelM);
+ const ton=A*P.afvalM2/1000;
+ const lay=[];
+ const M=[
+  ['Dakbeschot',f.beschot?`${Math.round(A*snij)} m²`:'—',f.beschot?A*snij*P.beschot:0,'beschot'],
+  ['Dampopen folie',`${Math.round(A*1.15)} m²`,A*1.15*P.folie,'folie'],
+  ['Tengels',`${Math.round(A*P.tengelM2*snij)} m`,A*P.tengelM2*snij*P.tengel,'tengel'],
+  ['Panlatten',`${Math.round(A*P.latM2*snij)} m`,A*P.latM2*snij*P.lat,'lat'],
+  [`Sneldekkers ${f.pan==='ker'?'keramisch':'beton'}`,`${nPan} st`,nPan*panPrijs,'pan'],
+  ['Nokvorsten + hoekkepers',`${nVorst} st`,nVorst*P.vorst+(nok+kepTot)*P.ondervorst,'pan'],
+  ['Gevelpannen',`${nGevel} st`,nGevel*P.gevelP,'pan'],
+  ['Bevestigingsmiddelen','',A*P.bevestM2,'lat'],
+  ['Vogelschroot + ventilatie',`${goot} m`,goot*P.vogel,'lat'],
+  ['Kilgoten',kil?`${kil} m`:'—',kil*P.kilM,'pan'],
+  ['Lood en aansluitingen',`${ramen+schoor} st`,(ramen+schoor)*P.lood,'folie'],
+  ['Vracht pannen naar Noord-NL','1 rit',f.pan==='ker'?P.vrachtKer:P.vrachtBet,'pan'],
+  [f.ramenNieuw?'Nieuwe dakramen':'Dakramen (hergebruik)',`${ramen} st`,f.ramenNieuw?ramen*P.raam:0,'pan'],
+  ['Zinken goten',f.goten?`${goot} m`:'—',f.goten?goot*P.gootM:0,'pan']
+ ];
+ const mat=M.reduce((s,r)=>s+r[2],0);
+ const uren=A*(P.uSloop+(f.beschot?P.uBeschot:0)+P.uFolie+P.uPan)+(num(f.kepers)+(kil?2:0))*P.uKeper+ramen*P.uRaam+schoor*P.uSchoor+(nok+gevel+kepTot)*P.uNok;
+ const dagen=Math.max(1,Math.ceil(uren/(ploeg*P.uDag)));
+ const kraanDagen=Math.max(1,Math.ceil(dagen*0.6));
+ const kraan=P.kraanVast+Math.min(Math.floor(kraanDagen/5)*P.kraanWeek+(kraanDagen%5)*P.kraanDag,Math.ceil(kraanDagen/5)*P.kraanWeek);
+ const weken=Math.max(1,Math.ceil(dagen/5));
+ const steiger=weken*P.steigerWeek*P.steigerSt*(lagen>2?1.3:1)+2*P.steigerTr;
+ const afval=ton*P.stort;
+ const arbeid=uren*P.uurloon;
+ const sub=mat+arbeid+kraan+steiger+afval;
+ const onvz=sub*P.onvz/100,marge=(sub+onvz)*P.marge/100;
+ const ex=sub+onvz+marge,btw=ex*P.btw/100,inc=ex+btw;
+ const W=[
+  ['Materiaal'],...M.filter(r=>r[2]>0).map(r=>[r[0],r[1],r[2]]),['Subtotaal materiaal','',mat,1],
+  ['Arbeid en materieel'],
+  ['Arbeid',`${Math.round(uren)} uur`,arbeid],
+  ['Kraan met afvalbak',`${kraanDagen} dagen`,kraan],
+  ['Rolsteiger',`${weken} wk × ${P.steigerSt}`,steiger],
+  ['Afvoer oude dak',`${ton.toFixed(1)} ton`,afval],
+  ['Opslag'],
+  [`Onvoorzien ${P.onvz}%`,'',onvz],[`Marge ${P.marge}%`,'',marge],
+  ['Totaal excl. btw','',ex,1],[`Btw ${P.btw}%`,'',btw],['Totaal incl. btw','',inc,1]
+ ];
+ $('spec').tBodies[0].innerHTML=W.map(r=>r.length===1?`<tr class="grp"><td colspan="3">${r[0]}</td></tr>`:`<tr${r[3]?' class="tot"':''}><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n">${eur(r[2])}</td></tr>`).join('');
+ $('tot').textContent=eur(inc);
+ const b=P.band/100;
+ $('band').textContent=A?`Bandbreedte ${eur(inc*(1-b))} tot ${eur(inc*(1+b))} · ${eur(inc/A)} per m² incl. btw`:'Vul het dakoppervlak in.';
+ $('resAdres').textContent=(f.adres?f.adres+' · ':'')+'ruwe prijs incl. btw';
+ $('kM2').textContent=Math.round(A);$('kPan').textContent=nPan.toLocaleString('nl-NL');$('kDag').textContent=dagen;
+ const lagenK={pan:0,lat:0,tengel:0,folie:0,beschot:0};M.forEach(r=>lagenK[r[3]]+=r[2]);
+ window._last={f,inc,ex,mat,arbeid,kraan,steiger,afval,A,nPan,dagen,uren,lagenK,kraanDagen,weken};
+ draw();
+}
+
+function draw(){
+ const s=$('dak'),d=window._last;if(!d)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const k=d.lagenK,narrow=W<420;
+ const L=[['Sneldekkers + vorsten','pan','#0b0b0b'],['Panlatten','lat','#5a5a5a'],['Tengels','tengel','#8a8a8a'],['Dampopen folie','folie','#2b2b2b'],['Dakbeschot','beschot','#b5b5b5']];
+ const x0=14,w=narrow?W*0.42:W*0.5,rowH=(H-20)/L.length;
+ let g='';
+ L.forEach((l,i)=>{const y=10+i*rowH,sk=narrow?14:24;
+  g+=`<polygon points="${x0+sk*(L.length-i)},${y} ${x0+w},${y} ${x0+w-sk},${y+rowH-6} ${x0+sk*(L.length-i)-sk},${y+rowH-6}" fill="${l[2]}" opacity="${l[1]==='beschot'&&!d.f.beschot?0.25:1}"/>`;
+  if(l[1]==='pan')for(let t=x0+sk*5+6;t<x0+w-10;t+=18)g+=`<path d="M${t},${y+2} q9,${rowH*0.5} 18,0" fill="none" stroke="#ffffff55" stroke-width="2"/>`;
+  g+=`<text x="${x0+w+12}" y="${y+rowH/2-2}" font-size="14" fill="#0b0b0b" font-family="Manrope">${narrow?l[0].split(' ')[0]:l[0]}</text>`;
+  g+=`<text x="${x0+w+12}" y="${y+rowH/2+15}" font-size="14" font-weight="700" fill="#0b0b0b" font-family="IBM Plex Mono">${eur(k[l[1]])}</text>`;
+ });
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe($('dak'));
+
+function quote(){const d=window._last,f=d.f;return `Eurodaken · prijsindicatie dakrenovatie\n${f.adres||''}\n\nDak: ${Math.round(d.A)} m² (${f.vorm}), ${f.ramen} dakramen\nOpbouw: ${f.beschot?'nieuw dakbeschot, ':''}dampopen folie, tengels, panlatten, ${f.pan==='ker'?'keramische':'betonnen'} sneldekkers (${d.nPan} st)\n\nMateriaal: ${eur(d.mat)}\nArbeid: ${eur(d.arbeid)} (${Math.round(d.uren)} uur)\nKraan met afvalbak: ${eur(d.kraan)} (${d.kraanDagen} dagen)\nRolsteiger: ${eur(d.steiger)}\nAfvoer: ${eur(d.afval)}\n\nTotaal excl. btw: ${eur(d.ex)}\nTotaal incl. btw: ${eur(d.inc)}\nUitvoering ca. ${d.dagen} werkdagen.\n\nDit is een indicatie op basis van een opname op afstand; definitieve prijs na inmeting.`}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+function renderSaved(){
+ const L=ls.get('dak.saved',[]);$('noSaved').hidden=L.length>0;
+ $('savedList').innerHTML=L.map((s,i)=>`<li><span>${esc(s.form.adres||'Zonder adres')}<br><small class="hint">${esc(s.datum)} · ${eur(s.inc)}</small></span><span><button class="btn" data-open="${i}">Open</button> <button class="btn" data-del="${i}">Verwijder</button></span></li>`).join('');
+}
+
+function renderSet(){
+ $('setGrid').innerHTML=P0.map(p=>p.length===1?`<h3 style="grid-column:1/-1">${p[0]}</h3>`:`<div class="f"><label for="p_${p[0]}">${p[1]}</label><input id="p_${p[0]}" data-k="${p[0]}" type="number" inputmode="decimal" step="any" value="${P[p[0]]}"></div>`).join('');
+}
+
+IDS.forEach(k=>$(k).addEventListener('input',()=>{if(k==='m2')m2Manual=$('m2').value!=='';if(['lengte','breedte','helling'].includes(k)&&!$('m2').dataset.keep)m2Manual=false;calc()}));
+$('meet').onclick=meet;$('adres').addEventListener('keydown',e=>{if(e.key==='Enter')meet()});
+$('reset').onclick=()=>setForm(EX);
+$('leeg').onclick=()=>setForm(EMPTY);
+$('copy').onclick=async()=>{try{if(window.Native){window.Native.copy(quote());toast('Prijsopgave gekopieerd');return}await navigator.clipboard.writeText(quote());toast('Prijsopgave gekopieerd')}catch(e){toast('Kopiëren lukte niet')}};
+$('save').onclick=()=>{const L=ls.get('dak.saved',[]);const d=new Date();L.unshift({form:getForm(),inc:window._last.inc,datum:d.toLocaleDateString('nl-NL')+' '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})});ls.set('dak.saved',L.slice(0,50));renderSaved();toast('Bewaard')};
+$('savedList').onclick=e=>{const o=e.target.dataset.open,d=e.target.dataset.del,L=ls.get('dak.saved',[]);if(o!=null){setForm(L[o].form);scrollTo(0,0)}if(d!=null){L.splice(d,1);ls.set('dak.saved',L);renderSaved()}};
+$('setGrid').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;P[k]=num(e.target.value);ls.set('dak.prijzen2',P);calc()});
+$('setReset').onclick=()=>{P=Object.assign({},DEF);ls.set('dak.prijzen2',{});renderSet();calc();toast('Standaardprijzen terug')};
+const tab=t=>{$('vCalc').hidden=t!=='calc';$('vSet').hidden=t!=='set';$('vCon').hidden=t!=='con';$('tCalc').setAttribute('aria-pressed',t==='calc');$('tSet').setAttribute('aria-pressed',t==='set');$('tCon').setAttribute('aria-pressed',t==='con');if(t==='calc')draw();if(t==='con')renderCon()};
+$('tCon').onclick=()=>tab('con');
+$('conList').addEventListener('input',e=>{const k=e.target.dataset.c;if(!k)return;C[k]=num(e.target.value);ls.set('dak.concurrent',C);renderCon(true)});
+const C0={dbKerL:85,dbKerH:120,dbBetL:55,dbBetH:80,dbStL:8,dbStH:16,hdKerL:85,hdKerH:120,hdBetL:55,hdBetH:80,drKerL:100,drKerH:170,drBetL:80,drBetH:120,vmKerL:296,vmKerH:296,vmBetL:296,vmBetH:296};
+let C=Object.assign({},C0,ls.get('dak.concurrent',{}));
+const COMP=[
+ {id:'db',naam:'Dakberekenen.nl',url:'https://dakberekenen.nl/',uitleg:'Meet het dak via postcode met 3D BAG, net als deze app. Renovatie per m² plus steiger € 8–16 per m².',steiger:true},
+ {id:'hd',naam:'Dakdekker Het Dakje (Maastricht)',url:'https://www.dakdekker-hetdakje.nl/dakofferte-calculator.html',uitleg:'Postcode-calculator op BAG-gegevens. Hun voorbeeld: 100 m² pannendak € 8.500–12.000.',steiger:false},
+ {id:'dr',naam:'DakenRadar',url:'https://dakenradar.nl/berekenen/dak-kosten/',uitleg:'Directe prijs zonder contactgegevens, alleen m² invullen. Nieuw pannendak incl. leggen; steiger, sloop en beschotherstel niet inbegrepen.'},
+ {id:'vm',naam:'Dakservice van der Meer (Haarlem)',url:'https://dakservicevdmeer.nl/dakcalculator/',uitleg:'Directe prijs zonder contactgegevens. Pannendak vernieuwen vanaf € 296 per m² incl. btw (Sneldek beton, zonder isolatie).'},
+ {id:'mm',naam:'Meesman Dakdekkers (Drunen)',url:'https://meesmandakdekkers.nl/prijs-berekenen/',uitleg:'Geeft pas een prijs na naam, e-mail en telefoon; steiger, kraan en afvoer zitten er niet in. Geen tarieven openbaar.',geen:true}
+];
+function renderCon(keepInputs){
+ const d=window._last;if(!d)return;const A=d.A,ker=d.f.pan==='ker',ons=d.inc;
+ $('conIntro').textContent=`${d.f.adres||'Dit adres'} · ${Math.round(A)} m² ${ker?'keramisch':'beton'} · jouw prijs ${eur(ons)} incl. btw`;
+ const rows=COMP.map(c=>{
+  if(c.geen)return `<div class="con"><h3>${c.naam}</h3><p class="hint">${c.uitleg}</p><div class="links"><a class="btn" href="${c.url}" target="_blank" rel="noopener">Open hun calculator</a></div></div>`;
+  const L=C[c.id+(ker?'KerL':'BetL')],H=C[c.id+(ker?'KerH':'BetH')];
+  const sL=c.steiger?A*C.dbStL:0,sH=c.steiger?A*C.dbStH:0;
+  const lo=A*L+sL,hi=A*H+sH,mid=(lo+hi)/2,dv=ons-mid,pct=Math.round(dv/mid*100);
+  const inp=(k,lab)=>`<div class="f"><label for="c_${k}">${lab}</label><input id="c_${k}" data-c="${k}" type="number" inputmode="decimal" step="any" value="${C[k]}"></div>`;
+  return `<div class="con"><h3>${c.naam}</h3><div class="big2">${eur(lo)} – ${eur(hi)}</div>
+   <p class="cmp ${dv>0?'dn':'up'}">Jij zit ${eur(Math.abs(dv))} (${Math.abs(pct)}%) ${dv>0?'boven':'onder'} hun middenprijs van ${eur(mid)}</p>
+   <p class="hint">${c.uitleg}</p>
+   <div class="row">${inp(c.id+(ker?'KerL':'BetL'),'Laag (€/m²)')}${inp(c.id+(ker?'KerH':'BetH'),'Hoog (€/m²)')}${c.steiger?inp('dbStL','Steiger laag (€/m²)')+inp('dbStH','Steiger hoog (€/m²)'):''}</div>
+   <div class="links"><a class="btn" href="${c.url}" target="_blank" rel="noopener">Controleer op hun site</a></div></div>`});
+ if(keepInputs){const a=document.activeElement&&document.activeElement.id;$('conList').innerHTML=rows.join('');if(a&&$(a)){$(a).focus();const v=$(a).value;$(a).value='';$(a).value=v}}else $('conList').innerHTML=rows.join('');
+}
+$('tCalc').onclick=()=>tab('calc');$('tSet').onclick=()=>tab('set');
+renderSet();renderSaved();setForm(ls.get('dak.form',EX));
+}
+</script>
+</body>
+</html>
